@@ -212,9 +212,12 @@ async function main(argv) {
   try {
     await runChat({ config, key, project, workspaceOptions, lockReadOnly: readOnly, output: stderr, activity, compose, ask, show, note });
   } finally {
-    stdin.pause();
-    // An interrupted console read can keep the Windows TTY referenced after /exit.
-    stdin.unref?.();
+    // Close this process's console input handle, including pending reads on Windows.
+    stdin.destroy();
+  }
+  if (process.platform === 'win32') {
+    await Promise.all([stdout, stderr].map((stream) => new Promise((resolve) => stream.write('', resolve))));
+    process.exit();
   }
 }
 

@@ -1,0 +1,10 @@
+{
+  "name": "askme-cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "files": ["bin/", "src/", "askme-cli.cmd"],
+  "bin": { "askme-cli": "./bin/askme-cli.mjs" },
+  "engines": { "node": ">=22" },
+  "scripts": { "test": "node --test" }
+}

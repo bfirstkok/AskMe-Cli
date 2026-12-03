@@ -1,0 +1,6 @@
+node_modules/
+.env
+.env.*
+dist/
+askme-cli.local.json
+codework.local.json
